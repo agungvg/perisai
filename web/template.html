@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perisai — Swipe the scam away</title>
+<meta name="description" content="Open-source scam guardian for WhatsApp-era Indonesia + verifiable agent permissions. Playable demo, cited verdicts, hash-chained receipts. MIT.">
+<style>
+:root{--paper:#f7f3e9;--ink:#102a26;--teal:#0d6e5c;--gold:#d4a020;--red:#b3372a;--mut:#5c6a61;--card:#fffdf6;--line:#ddd3ba}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.08;margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:var(--paper);border-bottom:2px solid var(--ink);z-index:5}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 0}
+.nav img{width:40px;height:40px}.nav b{letter-spacing:.14em}.nav span{color:var(--mut);font-size:14px}
+.nav a{margin-left:auto;color:var(--ink);font-weight:700}
+.hero{padding:44px 0 10px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.nav span{display:none}.nav a{font-size:14px;margin-left:10px}.nav b{font-size:14px}}
+.kicker{color:var(--teal);font-weight:800;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,72px);margin:10px 0}
+h1 em{color:var(--red);font-style:normal}
+.lede{font-size:19px;color:#2c3d38;max-width:34em}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--ink)}
+.cta.alt{background:transparent;color:var(--ink)}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:26px 0 6px}
+.stat b{font-family:Georgia,serif;font-size:34px;display:block}
+.stat span{color:var(--mut);font-size:13px;max-width:16em;display:block}
+/* playable deck */
+.deckbox{background:var(--ink);color:var(--paper);border-radius:22px;padding:20px;box-shadow:8px 8px 0 var(--gold)}
+.deckhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+.score{font-variant-numeric:tabular-nums}
+.stage{position:relative;height:340px;margin:16px 0 6px;touch-action:none}
+.msg{position:absolute;inset:0;background:var(--card);color:var(--ink);border-radius:18px;padding:22px;cursor:grab;user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.msg:active{cursor:grabbing}
+.msg .from{font-size:13px;color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.msg .body{font-size:20px;line-height:1.45;margin-top:12px;flex:1}
+.msg .hint{font-size:13px;color:var(--mut)}
+.stamp{position:absolute;top:18px;font-weight:900;letter-spacing:.12em;padding:4px 10px;border:3px solid;border-radius:8px;opacity:0;transform:rotate(-8deg)}
+.stamp.scam{left:18px;color:var(--red);border-color:var(--red)}
+.stamp.safe{right:18px;color:var(--teal);border-color:var(--teal);transform:rotate(8deg)}
+.swipebtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swipebtns button{padding:15px;border-radius:14px;border:2px solid var(--paper);font-weight:900;font-size:16px;cursor:pointer;background:transparent;color:var(--paper)}
+.swipebtns button:active{transform:scale(.97)}
+#btnScam{border-color:#e88a7d;color:#ffb4a6}#btnSafe{border-color:#7fd1bd;color:#a9e8d8}
+.verdict{margin-top:14px;background:rgba(247,243,233,.08);border:1px solid rgba(247,243,233,.25);border-radius:14px;padding:14px 16px;min-height:92px}
+.verdict b.big{font-family:Georgia,serif;font-size:24px}
+.verdict ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.receipt{font-family:ui-monospace,monospace;font-size:12px;color:#cdbf9a;margin-top:10px;word-break:break-all}
+section{padding:52px 0 8px}
+h2{font-size:clamp(30px,5vw,44px);margin:8px 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{border-top:4px solid var(--teal);padding-top:12px}
+.step b.num{font-family:Georgia,serif;font-size:30px;color:var(--gold)}
+textarea,input,select{width:100%;padding:13px;border:2px solid var(--ink);border-radius:12px;background:var(--card);font:inherit}
+label{font-weight:700;font-size:14px;display:block;margin:12px 0 5px}
+.panel{border:2px solid var(--ink);border-radius:18px;padding:22px;background:var(--card)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+button.act{background:var(--teal);color:#fff;border:0;padding:13px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:14px}
+.out{margin-top:14px;font-size:15px}.out ul{padding-left:18px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:900;font-size:13px;letter-spacing:.06em}
+.tag.SCAM{background:#f6d9d4;color:var(--red)}.tag.CAUTION{background:#f3e3b3;color:#7a5b00}.tag.SAFE{background:#cfe9df;color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.honest{border-left:6px solid var(--gold);background:#fff8e2;padding:16px 18px;border-radius:0 14px 14px 0}
+footer{margin-top:56px;border-top:2px solid var(--ink);padding:22px 0 40px;color:var(--mut);font-size:14px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="wrap nav"><img src="data:image/png;base64,__LOGO__" alt="Perisai shield logo"><b>PERISAI</b><span>perisai = shield</span><a href="#play">Play</a><a href="#check">Check a message</a><a href="#grant">The ask</a></div></header>
+
+<div class="wrap hero">
+ <div>
+  <p class="kicker">Open-source AI public good · MIT · Bahasa + English</p>
+  <h1>Swipe the<br><em>scam</em> away.</h1>
+  <p class="lede">A guardian that stops the scam <b>before</b> the savings are gone — and makes AI agents prove who they are before they act for you. Built for WhatsApp-era Indonesia, where the cheapest phone is the only computer most people have.</p>
+  <p><a class="cta" href="#play">Play in 10 seconds</a> <a class="cta alt" href="#check">Paste a real message</a></p>
+  <div class="stats">
+   <div class="stat"><b data-count="70">0%</b><span>of Indonesian adults faced a scam attempt in 12 months (GASA 2026 survey)</span></div>
+   <div class="stat"><b data-count="73">0%</b><span>of attempts arrived on WhatsApp (GASA 2026)</span></div>
+   <div class="stat"><b data-count="72">0</b><span>labelled messages in the open dataset · 24 tests · CLI + MCP</span></div>
+  </div>
+  <p style="color:var(--mut);font-size:13px">Survey estimates, not police records — sources and caveats in EVIDENCE.md. Reported losses to Indonesia's Anti-Scam Centre (IASC): Rp9.1 trillion, Nov 2024–Dec 2025.</p>
+ </div>
+
+ <div class="deckbox" id="play">
+  <div class="deckhead"><span>Scam or safe? Swipe it.</span><span class="score" id="score">Round 1/12 · 0 pts · streak 0</span></div>
+  <div class="stage" id="stage"></div>
+  <div class="swipebtns"><button id="btnScam">← SCAM</button><button id="btnSafe">SAFE →</button></div>
+  <div class="verdict" id="verdict"><b class="big">Your call first.</b><br>Drag the card, or tap. Then Perisai shows its verdict — with every signal cited, in English and Bahasa.</div>
+  <div class="receipt" id="receipt">receipt chain: genesis — every verdict you play is hash-chained, message stored only as SHA-256.</div>
+ </div>
+</div>
+
+<div class="wrap">
+<section class="reveal"><p class="kicker">How it works</p><h2>Three verbs. No black box.</h2>
+ <div class="steps">
+  <div class="step"><b class="num">01</b><h3>Swipe</h3><p>People learn by judging real-pattern messages — APK wedding invitations, bank OTP harvesting, family-emergency new numbers, task-job traps. The game is the training; the training is the product.</p></div>
+  <div class="step"><b class="num">02</b><h3>Cite</h3><p>Every verdict names the exact signals that fired, with weights, in Bahasa and English. “Asks for OTP +34. Manufactured urgency +14.” No signal, no claim — a checker that shows its work.</p></div>
+  <div class="step"><b class="num">03</b><h3>Prove</h3><p>Each verdict is hash-chained into a receipt. Tamper with one and the chain breaks. The same gate checks AI agents: identity proof, capped scope, expiry — or denial.</p></div>
+ </div>
+</section>
+
+<section class="reveal" id="check"><p class="kicker">The real tool, right here</p><h2>Paste the message you just got.</h2>
+ <div class="grid2">
+  <div class="panel"><label for="msgIn">Message (stays on your device — this page runs offline logic)</label>
+   <textarea id="msgIn" rows="5">Kami dari customer service bank. Rekening anda akan diblokir hari ini. Segera sebutkan kode OTP yang masuk ke SMS anda untuk verifikasi.</textarea>
+   <button class="act" id="checkBtn">Check it</button><div class="out" id="checkOut"></div></div>
+  <div class="panel"><label>Agent permission gate — identity + safe hands</label>
+   <label for="agName">Agent</label><input id="agName" value="TradeBot">
+   <label for="agScope">Requested scope</label>
+   <select id="agScope"><option>unlimited</option><option>read-only, cap 0</option><option>pay &lt;= 50 USD</option></select>
+   <label for="agProof">Identity proof (registry id / signed claim)</label><input id="agProof" placeholder="empty = unproven">
+   <button class="act" id="permBtn">Check permission</button><div class="out" id="permOut"></div></div>
+ </div>
+</section>
+
+<section class="reveal"><p class="kicker">Honest evidence</p><h2>What it catches. What it misses.</h2>
+ <div class="honest"><p><b>Known patterns:</b> on the bundled 72-message synthetic dataset (author-written, modelled on documented Indonesian patterns), Perisai flags <b>40/40 scams</b> at CAUTION-or-above with <b>0 false alarms</b> on 32 safe messages. That dataset also tuned the rules, so treat it as a regression suite, not a field claim.</p>
+ <p><b>Paraphrase probe:</b> 20 harder messages written after the engine froze, deliberately avoiding obvious keywords: <b>0/10 scams flagged, 0 false alarms.</b> Published as-is. Rules catch yesterday's script; scammers paraphrase. That gap — consented field data plus an open on-device model layer — is exactly what the grant funds.</p></div>
+</section>
+
+<section class="reveal" id="grant"><p class="kicker">Sentient Foundation · Open Source AGI Grants</p><h2>The ask: $25,000. Six months. Three milestones.</h2>
+ <table><tr><th>Milestone</th><th>Ships</th><th>Tranche</th></tr>
+ <tr><td><b>M1 · Field data</b> (mo 1–2)</td><td>Consented, redacted scam-report pipeline with Indonesian community partners; held-out eval split; paraphrase-probe recall published monthly.</td><td>$8,000</td></tr>
+ <tr><td><b>M2 · Open model layer</b> (mo 3–4)</td><td>Small open-weights classifier distilled for cheap Android, offline-first, cited signals kept; Bahasa + English; evals open.</td><td>$10,000</td></tr>
+ <tr><td><b>M3 · Agent gate</b> (mo 5–6)</td><td>Agent identity + capped-permission receipts as a reusable open library + MCP; reference integration; public receipt verifier.</td><td>$7,000</td></tr></table>
+ <p>Grant track, no equity. Everything MIT: code, dataset schema, evals. Private by default — messages never leave the device; receipts store hashes only.</p>
+</section>
+
+<footer><div>Perisai · open-source scam guardian + agent permission gate · MIT · Built in Indonesia for the people the market skipped. Demo data is synthetic and labelled as such; no message you paste leaves this page.</div></footer>
+</div>
+
+<script>
+/*__ENGINE__*/
+const DATASET = __DATASET__;
+const $=s=>document.querySelector(s);
+/* count-up */
+document.querySelectorAll("[data-count]").forEach(el=>{
+  const end=+el.dataset.count;let t0=null;
+  const tick=t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(end===72?"":"%");if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+/* deck: 12 rounds, mixed scam/safe from the open dataset */
+const pick=[...DATASET.filter(d=>d.label==="scam").slice(0,7),...DATASET.filter(d=>d.label==="safe").slice(0,5)]
+  .sort((a,b)=>a.id.localeCompare(b.id));
+let round=0,points=0,streak=0,chainPrev="0".repeat(64),busy=false;
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function renderCard(){
+  const stage=$("#stage");stage.innerHTML="";
+  if(round>=pick.length){
+    stage.innerHTML=`<div class="msg"><div class="from">Final score</div><div class="body"><b>${points} / ${pick.length*100} pts</b><br><br>${points>=900?"Guardian material. Teach your family the swipe.":points>=600?"Sharp. The cited signals are your training set.":"Scammers count on speed. Slow down, verify via the official app."}<br><br><button class="act" onclick="location.reload()">Play again</button></div><div class="hint">Share your score — the loop is the lesson.</div></div>`;
+    $("#score").textContent=`Done · ${points} pts`;return;
+  }
+  const d=pick[round];
+  const card=document.createElement("div");card.className="msg";card.id="card";
+  card.innerHTML=`<div class="stamp scam">SCAM</div><div class="stamp safe">SAFE</div>
+    <div class="from">Incoming message · ${d.lang==="id"?"Bahasa":"English"} · ${d.category}</div>
+    <div class="body"></div><div class="hint">← swipe scam · swipe safe →</div>`;
+  card.querySelector(".body").textContent=d.text;
+  stage.appendChild(card);
+  $("#score").textContent=`Round ${round+1}/${pick.length} · ${points} pts · streak ${streak}`;
+  let sx=null,dx=0;
+  card.addEventListener("pointerdown",e=>{sx=e.clientX;card.setPointerCapture(e.pointerId)});
+  card.addEventListener("pointermove",e=>{if(sx===null)return;dx=e.clientX-sx;
+    card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    card.querySelector(".stamp.scam").style.opacity=dx<-30?Math.min(1,-dx/110):0;
+    card.querySelector(".stamp.safe").style.opacity=dx>30?Math.min(1,dx/110):0;
+    card.style.boxShadow=dx<-30?"0 0 0 4px #b3372a":dx>30?"0 0 0 4px #0d6e5c":"0 10px 30px rgba(0,0,0,.35)"});
+  card.addEventListener("pointerup",()=>{if(Math.abs(dx)>110)judge(dx<0?"scam":"safe");
+    else{card.style.transform="";card.style.boxShadow=""}sx=null;dx=0});
+}
+async function judge(call){
+  if(busy||round>=pick.length)return;busy=true;
+  const d=pick[round],v=analyze(d.text),correct=call===d.label;
+  streak=correct?streak+1:0;points+=correct?100+Math.min(50,streak*10):0;
+  const card=$("#card");
+  if(card){card.style.transition="transform .32s";card.style.transform=`translateX(${call==="scam"?-520:520}px) rotate(${call==="scam"?-14:14}deg)`}
+  const msgHash=await sha(d.text);
+  const receipt=await sha(JSON.stringify({prev:chainPrev,msg:msgHash,score:v.score,label:v.label}));
+  chainPrev=receipt;
+  $("#receipt").textContent=`receipt #${round+1} ${receipt.slice(0,20)}… · msg sha256 ${msgHash.slice(0,12)}… · chain head updated`;
+  $("#verdict").innerHTML=`<b class="big">${correct?"Correct.":"Not quite."} Engine: ${v.label} ${v.score}/100</b>
+    <ul>${v.signals.slice(0,4).map(s=>`<li>[${s.weight>0?"+":""}${s.weight}] ${s.en}</li>`).join("")||"<li>No scam signals fired.</li>"}</ul>
+    <div style="margin-top:8px">${v.advice_en}</div>`;
+  round++;setTimeout(()=>{busy=false;renderCard()},650);
+}
+$("#btnScam").onclick=()=>judge("scam");
+$("#btnSafe").onclick=()=>judge("safe");
+renderCard();
+/* checker + permission */
+function show(el,v){el.innerHTML=`<span class="tag ${v.label}">${v.label} ${v.score}/100</span>
+ <ul>${v.signals.map(s=>`<li>[${s.weight>0?"+":""}${s.weight}] ${s.en}<br><span style="color:var(--mut)">${s.id_text}</span></li>`).join("")||"<li>No signals fired.</li>"}</ul>
+ <p>${v.advice_en}<br><span style="color:var(--mut)">${v.advice_id}</span></p>`}
+$("#checkBtn").onclick=()=>{try{show($("#checkOut"),analyze($("#msgIn").value))}catch(e){$("#checkOut").textContent=e.message}};
+$("#permBtn").onclick=()=>show($("#permOut"),checkPermission($("#agName").value,"act on your behalf",$("#agScope").value,60,$("#agProof").value));
+</script></body></html>

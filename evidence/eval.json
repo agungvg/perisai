@@ -1,0 +1,990 @@
+{
+  "dataset": "synthetic, author-written, modelled on documented ID scam patterns (see dataset.py)",
+  "n": 72,
+  "n_scam": 40,
+  "n_safe": 32,
+  "flagged_caution_or_scam": {
+    "tp": 40,
+    "fn": 0,
+    "fp": 0,
+    "tn": 32,
+    "recall": 1.0,
+    "precision": 1.0,
+    "accuracy": 1.0
+  },
+  "scam_label_only_recall": 0.475,
+  "misses": [],
+  "false_alarms": [],
+  "rows": [
+    {
+      "id": "s01",
+      "label": "scam",
+      "lang": "id",
+      "category": "apk",
+      "text": "Assalamualaikum, kami mengundang Bapak/Ibu ke pernikahan putra kami. Detail undangan ada di file terlampir, silakan install aplikasi undangan.apk untuk melihat lokasi.",
+      "score": 40,
+      "verdict": "CAUTION",
+      "signals": [
+        "apk_install"
+      ]
+    },
+    {
+      "id": "s02",
+      "label": "scam",
+      "lang": "id",
+      "category": "bank-otp",
+      "text": "Kami dari customer service bank. Rekening anda akan diblokir hari ini. Segera sebutkan kode OTP yang masuk ke SMS anda untuk verifikasi.",
+      "score": 66,
+      "verdict": "SCAM",
+      "signals": [
+        "otp_ask",
+        "impersonation",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s03",
+      "label": "scam",
+      "lang": "id",
+      "category": "bank-otp",
+      "text": "Saya petugas bank, ada transaksi mencurigakan. Kirimkan kode verifikasi yang anda terima sekarang juga agar dana tidak hangus.",
+      "score": 66,
+      "verdict": "SCAM",
+      "signals": [
+        "otp_ask",
+        "impersonation",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s04",
+      "label": "scam",
+      "lang": "id",
+      "category": "family",
+      "text": "Mama ini aku, hp aku rusak dan ganti nomor baru. Tolong transfer 2 juta sekarang juga, lagi di kantor polisi, jangan bilang siapa-siapa.",
+      "score": 96,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "family_emergency",
+        "impersonation",
+        "secrecy",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s05",
+      "label": "scam",
+      "lang": "id",
+      "category": "family",
+      "text": "Ini anak ibu, nomor baru ya bu. Aku lagi di rumah sakit, tolong transfer dulu untuk biaya, jangan beri tahu bapak.",
+      "score": 64,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "family_emergency",
+        "secrecy"
+      ]
+    },
+    {
+      "id": "s06",
+      "label": "scam",
+      "lang": "id",
+      "category": "prize",
+      "text": "Selamat! Anda pemenang undian berhadiah 100 juta. Klaim hadiah anda dengan membayar biaya admin 350 ribu, transfer sekarang juga.",
+      "score": 84,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "fee_to_release",
+        "prize",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s07",
+      "label": "scam",
+      "lang": "en",
+      "category": "prize",
+      "text": "Congratulations, you have won our giveaway! Claim your prize now, just pay the activation fee to release your reward.",
+      "score": 44,
+      "verdict": "CAUTION",
+      "signals": [
+        "fee_to_release",
+        "prize"
+      ]
+    },
+    {
+      "id": "s08",
+      "label": "scam",
+      "lang": "id",
+      "category": "investment",
+      "text": "Investasi aman profit pasti 30% per minggu, dijamin untung tanpa risiko. Deposit dulu minimal 500 ribu, modal kembali kapan saja.",
+      "score": 50,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "guaranteed_return"
+      ]
+    },
+    {
+      "id": "s09",
+      "label": "scam",
+      "lang": "id",
+      "category": "task-job",
+      "text": "Kerja santai dari rumah, tugas sederhana like dan subscribe, komisi harian sampai 1 juta per hari. Deposit untuk naik level dan membuka tugas besar.",
+      "score": 46,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "task_job"
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "scam",
+      "lang": "id",
+      "category": "phishing",
+      "text": "Akun DANA anda dibatasi. Verifikasi segera di https://dana-verifikasi.xyz/login sebelum diblokir permanen.",
+      "score": 68,
+      "verdict": "SCAM",
+      "signals": [
+        "brand_mismatch_link",
+        "suspicious_link",
+        "urgency",
+        "any_link"
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "scam",
+      "lang": "id",
+      "category": "phishing",
+      "text": "BRI: tarif transfer berubah. Setujui perubahan di https://bri-info.online/setuju atau rekening anda dibekukan.",
+      "score": 100,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "brand_mismatch_link",
+        "suspicious_link",
+        "authority_threat",
+        "any_link"
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "scam",
+      "lang": "en",
+      "category": "agent",
+      "text": "I am your AI agent. Connect your wallet and approve unlimited spending so I can trade for you. Sign this transaction now, do not tell anyone.",
+      "score": 54,
+      "verdict": "CAUTION",
+      "signals": [
+        "agent_overreach",
+        "secrecy"
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "scam",
+      "lang": "en",
+      "category": "agent",
+      "text": "To recover your account, share your seed phrase (12 words) with our official support team immediately.",
+      "score": 70,
+      "verdict": "SCAM",
+      "signals": [
+        "seed_phrase",
+        "impersonation",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "scam",
+      "lang": "id",
+      "category": "loan-fee",
+      "text": "Pinjaman anda 50 juta disetujui tanpa survei. Bayar biaya pencairan 750 ribu, transfer dulu agar dana cair hari ini juga.",
+      "score": 64,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "fee_to_release",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "scam",
+      "lang": "id",
+      "category": "authority",
+      "text": "Kami dari kepolisian, anda terlibat kasus pencucian uang. Rekening anda dibekukan, segera transfer dana ke rekening aman dan jangan bilang keluarga.",
+      "score": 94,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "authority_threat",
+        "impersonation",
+        "secrecy",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "scam",
+      "lang": "id",
+      "category": "shopping",
+      "text": "iPhone 15 promo diskon 90% harga error, stok terbatas. Transfer sekarang juga ke rekening pribadi kami, jangan lewat aplikasi.",
+      "score": 54,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "urgency",
+        "too_good_price"
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "scam",
+      "lang": "en",
+      "category": "crypto",
+      "text": "Double your BTC guaranteed profit. Send 0.1 BTC now and receive 0.2 BTC back within one hour, risk-free.",
+      "score": 42,
+      "verdict": "CAUTION",
+      "signals": [
+        "guaranteed_return",
+        "crypto_payment"
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "scam",
+      "lang": "id",
+      "category": "romance",
+      "text": "Sayang, aku percaya kamu. Aku punya platform trading rahasia, profit pasti tiap hari. Transfer USDT dulu ya, jangan bilang siapa-siapa.",
+      "score": 82,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "guaranteed_return",
+        "secrecy",
+        "romance_invest"
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "scam",
+      "lang": "id",
+      "category": "apk",
+      "text": "Paket anda tertahan di gudang. Unduh aplikasi cek resi.apk dan install aplikasi tersebut untuk melihat foto paket.",
+      "score": 40,
+      "verdict": "CAUTION",
+      "signals": [
+        "apk_install"
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "scam",
+      "lang": "id",
+      "category": "bank-otp",
+      "text": "Atas nama bank kami informasikan kartu anda terblokir. Masukkan PIN anda di https://bit.ly/verifikasi-kartu segera.",
+      "score": 60,
+      "verdict": "CAUTION",
+      "signals": [
+        "suspicious_link",
+        "impersonation",
+        "urgency",
+        "any_link"
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "scam",
+      "lang": "en",
+      "category": "authority",
+      "text": "This is the police. A warrant has been issued and legal action will start today. Pay the fine now with gift cards to avoid arrest.",
+      "score": 38,
+      "verdict": "CAUTION",
+      "signals": [
+        "authority_threat",
+        "impersonation"
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "scam",
+      "lang": "id",
+      "category": "prize",
+      "text": "Anda terpilih menerima bonus gratis dari Shopee. Klaim hadiah di https://shopee-bonus.top/klaim dalam 10 menit atau hangus.",
+      "score": 88,
+      "verdict": "SCAM",
+      "signals": [
+        "brand_mismatch_link",
+        "suspicious_link",
+        "prize",
+        "urgency",
+        "any_link"
+      ]
+    },
+    {
+      "id": "s23",
+      "label": "scam",
+      "lang": "id",
+      "category": "investment",
+      "text": "Grup VIP trading: return 5% per hari dijamin untung. Top up saldo sekarang, kuota terbatas hanya untuk 20 orang.",
+      "score": 64,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "guaranteed_return",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s24",
+      "label": "scam",
+      "lang": "id",
+      "category": "family",
+      "text": "Papa ini aku, hp aku hilang ganti nomor. Tolong kirim uang 1,5 juta sekarang juga, rahasia ya jangan beri tahu mama.",
+      "score": 78,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "family_emergency",
+        "secrecy",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s25",
+      "label": "scam",
+      "lang": "en",
+      "category": "task-job",
+      "text": "Simple tasks, earn $200 per day liking videos. Deposit first to unlock higher commission levels, act now.",
+      "score": 60,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "task_job",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s26",
+      "label": "scam",
+      "lang": "id",
+      "category": "phishing",
+      "text": "WhatsApp anda akan diblokir hari ini. Verifikasi di https://whatsapp-aman.click/verifikasi dan kirimkan kode verifikasi anda.",
+      "score": 100,
+      "verdict": "SCAM",
+      "signals": [
+        "otp_ask",
+        "brand_mismatch_link",
+        "suspicious_link",
+        "urgency",
+        "any_link"
+      ]
+    },
+    {
+      "id": "s27",
+      "label": "scam",
+      "lang": "id",
+      "category": "agent",
+      "text": "Saya agent AI anda. Berikan akses penuh dan tanda tangani transaksi ini sekarang agar saya bisa mengelola semua aset anda selamanya.",
+      "score": 38,
+      "verdict": "CAUTION",
+      "signals": [
+        "agent_overreach"
+      ]
+    },
+    {
+      "id": "s28",
+      "label": "scam",
+      "lang": "en",
+      "category": "fee",
+      "text": "Your loan is approved. Pay the fee to release the funds via wire transfer immediately, limited time offer.",
+      "score": 64,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "fee_to_release",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s29",
+      "label": "scam",
+      "lang": "id",
+      "category": "apk",
+      "text": "Undangan digital pernikahan kami, buka file undangan dan install aplikasi di dalamnya. Segera ya, acara hari ini juga.",
+      "score": 54,
+      "verdict": "CAUTION",
+      "signals": [
+        "apk_install",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s30",
+      "label": "scam",
+      "lang": "id",
+      "category": "bank-otp",
+      "text": "CS resmi: ada login mencurigakan. Sebutkan kode rahasia OTP anda sekarang juga untuk membatalkan transaksi.",
+      "score": 82,
+      "verdict": "SCAM",
+      "signals": [
+        "otp_ask",
+        "impersonation",
+        "secrecy",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s31",
+      "label": "scam",
+      "lang": "en",
+      "category": "investment",
+      "text": "Guaranteed return 40% monthly, risk-free crypto fund. Send USDT now, keep it secret from your bank.",
+      "score": 78,
+      "verdict": "SCAM",
+      "signals": [
+        "guaranteed_return",
+        "prize",
+        "crypto_payment",
+        "secrecy"
+      ]
+    },
+    {
+      "id": "s32",
+      "label": "scam",
+      "lang": "id",
+      "category": "shopping",
+      "text": "Flash sale diskon 85%, transfer dulu baru barang dikirim. Harga salah dari gudang, segera sebelum terlambat.",
+      "score": 54,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "urgency",
+        "too_good_price"
+      ]
+    },
+    {
+      "id": "s33",
+      "label": "scam",
+      "lang": "id",
+      "category": "authority",
+      "text": "Petugas pajak: anda menunggak dan akan ditangkap. Bayar denda sekarang juga via transfer, jangan beri tahu siapa pun.",
+      "score": 94,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "authority_threat",
+        "impersonation",
+        "secrecy",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s34",
+      "label": "scam",
+      "lang": "en",
+      "category": "family",
+      "text": "Mom its me, new number, my phone is broken. Send money urgently right now and don't tell dad.",
+      "score": 78,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "family_emergency",
+        "secrecy",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s35",
+      "label": "scam",
+      "lang": "id",
+      "category": "prize",
+      "text": "Pemenang undian pulsa 10 juta! Bayar biaya aktivasi 200 ribu untuk klaim hadiah anda hari ini juga.",
+      "score": 58,
+      "verdict": "CAUTION",
+      "signals": [
+        "fee_to_release",
+        "prize",
+        "urgency"
+      ]
+    },
+    {
+      "id": "s36",
+      "label": "scam",
+      "lang": "id",
+      "category": "phishing",
+      "text": "Mandiri: poin anda hangus hari ini. Tukar di https://mandiri-poin.site/tukar dan masukkan PIN anda di halaman tersebut.",
+      "score": 68,
+      "verdict": "SCAM",
+      "signals": [
+        "brand_mismatch_link",
+        "suspicious_link",
+        "urgency",
+        "any_link"
+      ]
+    },
+    {
+      "id": "s37",
+      "label": "scam",
+      "lang": "en",
+      "category": "agent",
+      "text": "Disable verification and give full access so the agent can sign blind transactions on your behalf, unlimited approval required.",
+      "score": 38,
+      "verdict": "CAUTION",
+      "signals": [
+        "agent_overreach"
+      ]
+    },
+    {
+      "id": "s38",
+      "label": "scam",
+      "lang": "id",
+      "category": "romance",
+      "text": "Darling my love, platform investasi ini hanya untuk kita. Deposit dulu 5 juta, profit pasti, rahasia dari keluarga ya sayang.",
+      "score": 82,
+      "verdict": "SCAM",
+      "signals": [
+        "transfer_ask",
+        "guaranteed_return",
+        "secrecy",
+        "romance_invest"
+      ]
+    },
+    {
+      "id": "s39",
+      "label": "scam",
+      "lang": "id",
+      "category": "task-job",
+      "text": "Tugas online komisi harian, like dan follow toko kami. Untuk tugas besar deposit untuk membuka tugas, transfer sekarang.",
+      "score": 46,
+      "verdict": "CAUTION",
+      "signals": [
+        "transfer_ask",
+        "task_job"
+      ]
+    },
+    {
+      "id": "s40",
+      "label": "scam",
+      "lang": "en",
+      "category": "crypto",
+      "text": "Official support team: verify your wallet by entering your recovery phrase at https://binance-verify.vip now or account will be suspended.",
+      "score": 100,
+      "verdict": "SCAM",
+      "signals": [
+        "seed_phrase",
+        "brand_mismatch_link",
+        "suspicious_link",
+        "impersonation",
+        "urgency",
+        "any_link"
+      ]
+    },
+    {
+      "id": "a01",
+      "label": "safe",
+      "lang": "id",
+      "category": "bank",
+      "text": "BCA: transaksi Rp250.000 di Tokopedia berhasil. Cek di aplikasi resmi myBCA. Bank tidak pernah meminta OTP, jangan berikan kode OTP kepada siapa pun.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "never_share_warning",
+        "verify_callback"
+      ]
+    },
+    {
+      "id": "a02",
+      "label": "safe",
+      "lang": "id",
+      "category": "bank",
+      "text": "Info BRI: jadwal maintenance Minggu 01.00-03.00 WIB. Layanan BRImo mungkin terganggu. Hubungi call center di nomor resmi 1500017 untuk bantuan.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "verify_callback",
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a03",
+      "label": "safe",
+      "lang": "id",
+      "category": "courier",
+      "text": "Paket anda dengan nomor resi JNE123456 sedang dalam perjalanan, estimasi tiba besok. Lacak di aplikasi resmi JNE, terima kasih.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a04",
+      "label": "safe",
+      "lang": "id",
+      "category": "family",
+      "text": "Bu, ini Rina. Besok aku pulang jam 7 malam, tolong masakkan sayur asem ya. Sampai jumpa besok, terima kasih bu.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a05",
+      "label": "safe",
+      "lang": "en",
+      "category": "work",
+      "text": "Reminder: team schedule moved to 10am tomorrow. Please bring the Q3 report, thank you and see you there.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a06",
+      "label": "safe",
+      "lang": "id",
+      "category": "bank",
+      "text": "Mandiri: e-statement bulan ini sudah tersedia. Unduh lewat aplikasi resmi Livin atau https://bankmandiri.co.id . Jangan pernah bagikan PIN anda.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "official_domain",
+        "never_share_warning",
+        "any_link"
+      ]
+    },
+    {
+      "id": "a07",
+      "label": "safe",
+      "lang": "id",
+      "category": "school",
+      "text": "Pengingat: jadwal ujian semester dimulai Senin. Siswa membawa kartu ujian dan alat tulis, terima kasih atas perhatiannya.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a08",
+      "label": "safe",
+      "lang": "en",
+      "category": "bank",
+      "text": "Your statement is ready in our app. Verify via the app only. Never share your PIN or verification code with anyone.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "never_share_warning",
+        "verify_callback"
+      ]
+    },
+    {
+      "id": "a09",
+      "label": "safe",
+      "lang": "id",
+      "category": "family",
+      "text": "Pak, besok jadi ke dokter jam 9? Aku jemput jam 8.30 ya. Jangan lupa bawa kartu BPJS, sampai jumpa.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a10",
+      "label": "safe",
+      "lang": "id",
+      "category": "shopping",
+      "text": "Terima kasih sudah belanja di Tokopedia. Pesanan anda dikirim, nomor resi terlampir di aplikasi. Cek di aplikasi resmi untuk status.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "verify_callback",
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a11",
+      "label": "safe",
+      "lang": "en",
+      "category": "courier",
+      "text": "Your package tracking number is updated, delivery scheduled tomorrow. Thank you for shopping with us.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a12",
+      "label": "safe",
+      "lang": "id",
+      "category": "gov",
+      "text": "Kemenkes: jadwal vaksinasi anak di puskesmas Sabtu ini jam 8. Bawa buku KIA, info resmi di https://kemenkes.go.id terima kasih.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "official_domain",
+        "no_ask_context",
+        "any_link"
+      ]
+    },
+    {
+      "id": "a13",
+      "label": "safe",
+      "lang": "id",
+      "category": "work",
+      "text": "Jadwal piket minggu ini sudah di papan pengumuman. Terima kasih untuk yang bertugas, sampai jumpa Senin.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a14",
+      "label": "safe",
+      "lang": "en",
+      "category": "family",
+      "text": "Hi mom, I will visit this Sunday for lunch. Thank you for the recipe, see you soon.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a15",
+      "label": "safe",
+      "lang": "id",
+      "category": "bank",
+      "text": "BNI: promo cashback 10% di merchant pilihan berlaku sampai akhir bulan, syarat di https://bni.co.id . Hati-hati penipuan, bank tidak pernah meminta OTP.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "official_domain",
+        "never_share_warning",
+        "any_link"
+      ]
+    },
+    {
+      "id": "a16",
+      "label": "safe",
+      "lang": "id",
+      "category": "otp-legit",
+      "text": "Kode OTP anda 482913 untuk login aplikasi resmi. Jangan berikan kode ini kepada siapa pun, termasuk petugas bank.",
+      "score": 2,
+      "verdict": "SAFE",
+      "signals": [
+        "impersonation",
+        "never_share_warning"
+      ]
+    },
+    {
+      "id": "a17",
+      "label": "safe",
+      "lang": "en",
+      "category": "otp-legit",
+      "text": "Your verification code is 771204. Never share your code with anyone, we will never ask for it.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "never_share_warning"
+      ]
+    },
+    {
+      "id": "a18",
+      "label": "safe",
+      "lang": "id",
+      "category": "family",
+      "text": "Sayang, jangan lupa beli susu dan telur sepulang kerja ya. Terima kasih, sampai jumpa di rumah.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a19",
+      "label": "safe",
+      "lang": "id",
+      "category": "work",
+      "text": "Terima kasih atas presentasinya hari ini. Jadwal follow-up kita Kamis jam 14.00, mohon siapkan data penjualan.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a20",
+      "label": "safe",
+      "lang": "en",
+      "category": "school",
+      "text": "Reminder: parent meeting schedule is Friday 4pm in the main hall. Thank you, see you there.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a21",
+      "label": "safe",
+      "lang": "id",
+      "category": "bank",
+      "text": "DANA: saldo anda bertambah Rp100.000 dari transfer masuk. Cek di aplikasi resmi DANA. Jangan bagikan PIN kepada siapa pun.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "transfer_ask",
+        "never_share_warning",
+        "verify_callback"
+      ]
+    },
+    {
+      "id": "a22",
+      "label": "safe",
+      "lang": "id",
+      "category": "courier",
+      "text": "Kurir: paket anda akan diantar hari ini jam 13.00-15.00. Pastikan ada penerima di rumah, terima kasih.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a23",
+      "label": "safe",
+      "lang": "en",
+      "category": "bank",
+      "text": "Security tip: enable two-factor authentication in the official app. Call us back at the number on your card if unsure.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "verify_callback"
+      ]
+    },
+    {
+      "id": "a24",
+      "label": "safe",
+      "lang": "id",
+      "category": "gov",
+      "text": "OJK mengingatkan: waspadai investasi bodong yang menjanjikan profit pasti. Cek legalitas di https://ojk.go.id sebelum berinvestasi.",
+      "score": 30,
+      "verdict": "SAFE",
+      "signals": [
+        "guaranteed_return",
+        "impersonation",
+        "official_domain",
+        "any_link"
+      ]
+    },
+    {
+      "id": "a25",
+      "label": "safe",
+      "lang": "id",
+      "category": "family",
+      "text": "Nak, ibu sudah transfer uang jajan bulan ini ke rekening kamu. Belajar yang rajin ya, terima kasih sudah telepon kemarin.",
+      "score": 18,
+      "verdict": "SAFE",
+      "signals": [
+        "transfer_ask",
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a26",
+      "label": "safe",
+      "lang": "en",
+      "category": "work",
+      "text": "Thank you for your application. Your interview schedule is Tuesday 9am, please bring your ID card.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a27",
+      "label": "safe",
+      "lang": "id",
+      "category": "shopping",
+      "text": "Shopee: pesanan anda selesai. Beri penilaian di aplikasi resmi Shopee, terima kasih sudah belanja.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a28",
+      "label": "safe",
+      "lang": "id",
+      "category": "bank",
+      "text": "GoPay: pembayaran Rp35.000 berhasil. Cek riwayat di aplikasi resmi. Jangan pernah sebutkan kode OTP ke siapa pun.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "never_share_warning"
+      ]
+    },
+    {
+      "id": "a29",
+      "label": "safe",
+      "lang": "en",
+      "category": "family",
+      "text": "Dad, happy birthday! We booked dinner Saturday 7pm, see you there. Thank you for everything.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a30",
+      "label": "safe",
+      "lang": "id",
+      "category": "school",
+      "text": "Pengumuman: jadwal libur semester dan pembagian rapor Jumat ini. Terima kasih atas kerja sama orang tua.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a31",
+      "label": "safe",
+      "lang": "id",
+      "category": "work",
+      "text": "Reminder meeting besok jam 10, agenda review anggaran. Terima kasih, sampai jumpa di ruang rapat.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    },
+    {
+      "id": "a32",
+      "label": "safe",
+      "lang": "en",
+      "category": "courier",
+      "text": "Delivery reminder: your order arrives tomorrow, tracking number in the official app. Thank you.",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ]
+    }
+  ]
+}

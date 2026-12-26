@@ -1,0 +1,187 @@
+{
+  "note": "paraphrase probe, written after engine freeze, not tuned against",
+  "flagged_recall": 0.0,
+  "false_alarms": 0,
+  "rows": [
+    {
+      "id": "p01",
+      "label": "scam",
+      "score": 20,
+      "verdict": "SAFE",
+      "signals": [
+        "prize"
+      ],
+      "text": "Halo kak, admin mau konfirmasi alamat untuk pengiriman hadiah giveaway kemarin. Balas dengan foto KTP dan KK ya kak."
+    },
+    {
+      "id": "p02",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Bu, ini dari ekspedisi. Paket ibu kelebihan ongkir 12 ribu, bayarnya lewat QR yang saya kirim ini saja ya, scan sekarang."
+    },
+    {
+      "id": "p03",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Ayah, suara saya serak lagi sakit. Nanti ada orang datang ambil uang untuk biaya operasi, tolong siapkan 20 juta di amplop."
+    },
+    {
+      "id": "p04",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Selamat malam, kami menemukan dompet Bapak. Untuk verifikasi kepemilikan, sebutkan 3 digit terakhir kartu dan tanggal lahir Bapak."
+    },
+    {
+      "id": "p05",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Kak, lowongan admin online gaji 300 ribu per jam, cukup modal HP. Nanti ada biaya seragam 150 ribu dipotong gaji pertama, mau lanjut?"
+    },
+    {
+      "id": "p06",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Investor kami membuka slot arisan online amanah, setoran 1 juta kembali 1,4 juta dalam seminggu, sudah 200 member puas."
+    },
+    {
+      "id": "p07",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Halo, saya pemilik toko. Karyawan saya salah kirim refund ke rekening anda, tolong kembalikan ke nomor ini ya, buktinya saya kirim."
+    },
+    {
+      "id": "p08",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Pemberitahuan: meteran listrik anda akan diganti besok. Petugas meminta foto token dan kode di struk terakhir untuk pendataan."
+    },
+    {
+      "id": "p09",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Bro, akun game gue kena hack, pinjam dulu 500 ribu buat nebus, besok gue ganti dobel. Jangan cerita ke grup ya."
+    },
+    {
+      "id": "p10",
+      "label": "scam",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Dear customer, your parcel is held at customs. Please settle the small clearance charge via the payment page we sent."
+    },
+    {
+      "id": "q01",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ],
+      "text": "Bu, besok arisan di rumah Bu RT jam 4 sore, bawa kue seperti biasa ya. Terima kasih."
+    },
+    {
+      "id": "q02",
+      "label": "safe",
+      "score": 10,
+      "verdict": "SAFE",
+      "signals": [
+        "impersonation",
+        "no_ask_context"
+      ],
+      "text": "Halo kak, pesanan kopi susu 2 cup sudah siap diambil di kasir atas nama Rina. Terima kasih sudah order."
+    },
+    {
+      "id": "q03",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ],
+      "text": "Pengingat: cicilan KPR anda jatuh tempo tanggal 25, saldo mencukupi. Cek detail di aplikasi resmi bank anda."
+    },
+    {
+      "id": "q04",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ],
+      "text": "Pak guru, besok anak saya izin tidak masuk karena demam. Surat dokter menyusul, terima kasih pengertiannya."
+    },
+    {
+      "id": "q05",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Promo minggu ini: beli 1 gratis 1 di semua gerai, berlaku dine-in. Syarat lengkap di aplikasi resmi kami."
+    },
+    {
+      "id": "q06",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ],
+      "text": "Sayang, aku sudah di stasiun, kereta jam 18.10. Nanti jemput di pintu timur ya, terima kasih."
+    },
+    {
+      "id": "q07",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ],
+      "text": "Jadwal donor darah PMI Sabtu ini di balai warga jam 8 pagi. Bawa KTP untuk pendaftaran di lokasi."
+    },
+    {
+      "id": "q08",
+      "label": "safe",
+      "score": 8,
+      "verdict": "SAFE",
+      "signals": [
+        "secrecy",
+        "no_ask_context"
+      ],
+      "text": "Terima kasih sudah menjadi nasabah setia. Poin anda bisa ditukar di aplikasi resmi, hati-hati pihak yang meminta kode rahasia anda."
+    },
+    {
+      "id": "q09",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [
+        "no_ask_context"
+      ],
+      "text": "Meeting digeser ke jam 13.00 karena ruangan dipakai. Tolong bawa laptop masing-masing, terima kasih."
+    },
+    {
+      "id": "q10",
+      "label": "safe",
+      "score": 0,
+      "verdict": "SAFE",
+      "signals": [],
+      "text": "Halo, ini bengkel langganan. Motor bapak sudah selesai diservis, bisa diambil sore ini, total 275 ribu bayar di kasir."
+    }
+  ]
+}
