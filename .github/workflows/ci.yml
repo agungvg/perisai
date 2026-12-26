@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Unit tests (24)
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Eval (published numbers)
+        run: PYTHONPATH=src python3 -m perisai.cli eval
+      - name: Browser/Python parity (72/72)
+        run: node tests/parity.mjs
