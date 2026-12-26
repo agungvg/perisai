@@ -31,5 +31,5 @@ about to act on our behalf, as a callable open library.
 Everything MIT. Private by default. Built in Indonesia for the people the
 market skipped.
 
-**CTA:** Play it: https://perisai.vercel.app · Code:
+**CTA:** Play it: https://agungvg.github.io/perisai · Code:
 https://github.com/agungvg/perisai

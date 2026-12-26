@@ -29,7 +29,7 @@ Grant programme. It answers both halves of Sentient's request for products:
 
 ## Play / use
 
-- **Web demo:** https://perisai.vercel.app — swipe deck, paste-a-message
+- **Web demo:** https://agungvg.github.io/perisai — swipe deck, paste-a-message
   checker, agent permission gate. Single file, works offline, nothing you
   paste leaves the page.
 - **Repo:** https://github.com/agungvg/perisai

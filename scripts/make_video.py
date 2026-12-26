@@ -18,7 +18,7 @@ SCENES = [
  (15, "cite", "Every verdict cites its signals", "OTP ask +34 · authority threat +20 · urgency +14\nSCAM 86/100 — advice in Bahasa and English. No black box."),
  (15, "prove", "Receipts, not promises", "Each verdict hash-chained. Message stored only as SHA-256.\nTamper with one receipt and the chain breaks. Tested."),
  (15, "agent", "Agents prove who they are", "TradeBot: unlimited, no proof, no expiry — denied 82/100.\nCapped, expiring, identity-proven — approved."),
- (15, "ask", "The honest gap. The ask.", "Paraphrase probe: 0/10 — published. Grant funds field data\n+ open model. $25,000 · 3 milestones · MIT · perisai.vercel.app"),
+ (15, "ask", "The honest gap. The ask.", "Paraphrase probe: 0/10 — published. Grant funds field data\n+ open model. $25,000 · 3 milestones · MIT · agungvg.github.io/perisai"),
 ]
 
 def slide(kind, title, body):
@@ -68,9 +68,13 @@ def slide(kind, title, body):
            font=f(FR, 20), fill=MUT)
     return img
 
+import sys
+only = [int(x) for x in sys.argv[1:]] or None
 tmp = ROOT / "video/_frames"; tmp.mkdir(parents=True, exist_ok=True)
 parts = []
 for i, (dur, kind, title, body) in enumerate(SCENES):
+    if only is not None and i not in only:
+        parts.append(tmp / f"s{i}.mp4"); continue
     png = tmp / f"s{i}.png"; slide(kind, title, body).save(png)
     mp4 = tmp / f"s{i}.mp4"; parts.append(mp4)
     subprocess.run(["ffmpeg", "-y", "-loop", "1", "-i", str(png), "-t", str(dur), "-r", "24",

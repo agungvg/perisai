@@ -46,7 +46,7 @@ A working public good, built before asking: (1) playable web demo — swipe trai
 
 ### Links
 ```
-Demo: https://perisai.vercel.app
+Demo: https://agungvg.github.io/perisai
 Repo: https://github.com/agungvg/perisai
 Evidence: https://github.com/agungvg/perisai/blob/main/EVIDENCE.md
 Video: in repo at video/perisai-demo.mp4

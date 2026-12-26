@@ -14,4 +14,4 @@
 6. **Agent gate (75–90s)** — TradeBot unlimited/no-proof/no-expiry denied
    82/100; capped read-only agent with proof approved.
 7. **Honest gap + ask (90–105s)** — "Paraphrase probe: 0/10. That's what
-   the grant funds." $25k, 3 milestones, MIT. Play: perisai.vercel.app.
+   the grant funds." $25k, 3 milestones, MIT. Play: agungvg.github.io/perisai.
